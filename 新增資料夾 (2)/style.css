@@ -1,0 +1,393 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Noto Sans TC", sans-serif;
+    background-color: #fdeee6;
+    color: #4a2c1a;
+    line-height: 1.6;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1280px;
+    padding: 0 30px;
+    margin: auto;
+}
+
+/* HEADER */
+.header {
+    background: #f6c9a8;
+}
+
+.header-inner {
+    height: 100px;
+    /* Increased from 80px */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 60px;
+    /* Increased from 40px */
+    width: auto;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.logo img:hover {
+    animation: breathing 2s ease-in-out infinite;
+}
+
+@keyframes breathing {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.nav a {
+    margin-left: 32px;
+    text-decoration: none;
+    color: #4a2c1a;
+    font-weight: 500;
+    font-size: 20px;
+    /* Increased from 18px */
+    transition: opacity 0.3s;
+}
+
+.nav a:hover {
+    opacity: 0.7;
+}
+
+/* HERO */
+.hero {
+    padding: 60px 0;
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 24px;
+    align-items: stretch;
+    /* Stretch to fill height provided by News */
+}
+
+.hero-visual {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+    /* Stretch children (visual-container) to full height */
+    height: 100%;
+    /* Ensure it fills the grid cell */
+}
+
+.hero-sub-visual {
+    width: 35%;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.visual-container {
+    flex: 1;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    /* Ensure container stretches to fill height if flexed, but we need content control */
+    display: flex;
+    flex-direction: column;
+}
+
+/* CAROUSEL */
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* Fill the container */
+    flex: 1;
+}
+
+.carousel-track-container {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* Fill carousel */
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.4s ease-in-out;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    /* Track fills container */
+}
+
+.carousel-slide {
+    min-width: 100%;
+    position: relative;
+    height: 100%;
+    /* Slide fills track */
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    /* Force height to 100% */
+    object-fit: cover;
+    /* Zoom to cover gaps */
+    display: block;
+}
+
+.carousel-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.4);
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background 0.3s;
+}
+
+.carousel-button:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.carousel-button--left {
+    left: 16px;
+}
+
+.carousel-button--right {
+    right: 16px;
+}
+
+.hero-date-banner {
+    background: #875598;
+    /* Purple from design */
+    color: #fff;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+/* NEWS */
+.news {
+    background: #e8ded4;
+    /* Light beige/grey from design */
+    padding: 30px;
+    border-radius: 8px;
+    height: 100%;
+}
+
+.news h3 {
+    margin-bottom: 24px;
+    font-size: 20px;
+    color: #333;
+    border-bottom: none;
+}
+
+.news ul {
+    list-style: none;
+}
+
+.news li {
+    margin-bottom: 20px;
+    padding: 12px;
+    /* Added inner padding */
+    border-bottom: 1px solid #c9bbae;
+    transition: background-color 0.3s, transform 0.2s;
+    border-radius: 8px;
+    /* Rounded corners for block feel */
+    cursor: pointer;
+}
+
+.news li:hover {
+    background-color: rgba(255, 255, 255, 0.6);
+    /* Flash selection feel */
+    transform: translateX(4px);
+    /* Slight movement */
+}
+
+.news li:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    /* keep padding if we want uniform feel, but design has no border */
+}
+
+.news-date {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.news p {
+    font-size: 15px;
+    color: #4a3b32;
+    line-height: 1.5;
+}
+
+/* APPEAL */
+.appeal {
+    padding: 60px 0;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 24px;
+    padding-left: 12px;
+}
+
+.appeal-images {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: -40px;
+    /* Overlap effect or just spacing */
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+}
+
+.appeal-images img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s ease, box-shadow 0.3s ease, border 0.3s;
+    cursor: pointer;
+    border: 3px solid transparent;
+    /* Reserve space for border */
+}
+
+.appeal-images img:hover,
+.appeal-images img.active {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    position: relative;
+    border-color: rgba(239, 130, 0, 0.5);
+    /* Logo Orange 50% Opacity */
+}
+
+.appeal-description {
+    background: #eedccb;
+    /* Beige background from image */
+    padding: 60px 40px 40px;
+    /* Top padding accommondates image overlap if we want, or just spacing */
+    border-radius: 16px;
+    margin-top: 20px;
+}
+
+.appeal-description h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    font-weight: bold;
+}
+
+.appeal-description p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #5a4a42;
+}
+
+/* STORES */
+.stores {
+    padding-bottom: 80px;
+}
+
+.store-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+}
+
+.store-grid img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* FOOTER */
+.footer {
+    background: #f6c9a8;
+    padding: 40px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-links a {
+    margin-left: 24px;
+    text-decoration: none;
+    color: #4a2c1a;
+}
+
+/* ANIMATION BASE */
+.animate {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: all 0.8s ease;
+}
+
+.animate.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RWD */
+@media (max-width: 768px) {
+    .hero-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .concept-images {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .store-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav {
+        display: none;
+    }
+}
+
+@media (max-width: 375px) {
+    .container {
+        padding: 0 20px;
+    }
+}
